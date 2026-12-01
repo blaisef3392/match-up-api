@@ -30,6 +30,33 @@ The proposed request flow is **routes → services → repositories → ORM or d
 
 When implementing an endpoint, document its route, HTTP method, headers, request payload, response schema, and success/error status codes for frontend integration.
 
+## Reference directory layout
+
+This is a baseline reference copied from the [architecture structure guidelines](.agents/skills/architecture-validation/references/structure.md), not a listing of currently implemented files. Create directories only when needed.
+
+```text
+<application repository root>/
+├── .github/
+│   └── workflows/          # CI checks and deployment workflows
+├── docker-compose.yml      # Local application and database containers
+├── package.json            # Dependencies and scripts
+├── tsconfig.json           # TypeScript compiler settings
+└── src/
+    ├── app.ts              # Register routes/middleware; inject repositories into services
+    ├── routes/             # HTTP input/responses; call services for business operations
+    ├── middlewares/        # Authentication, request logging, and error handling
+    ├── services/           # Business logic; define required persistence contracts
+    ├── persistence/        # Storage layer; implement services' persistence contracts
+    │   ├── client.ts       # Initialize the ORM client and database connection/pool
+    │   ├── models/         # ORM models or entity mappings
+    │   ├── repositories/   # Implement service contracts using ORM queries
+    │   ├── migrations/     # Versioned database schema changes
+    │   └── seeds/          # Initial or development data
+    ├── configurations/     # Read and validate environment configuration
+    ├── types/              # Shared types; keep feature-specific types near their owners
+    └── utils/              # Small reusable helpers without business rules
+```
+
 ## Verification and CI/CD
 
 This repository owns its verification scripts and future `.github/workflows/` pipelines. The coordinator's pipeline does not validate or deploy this application.
